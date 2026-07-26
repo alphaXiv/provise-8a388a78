@@ -40,12 +40,12 @@ Repeated image generation was variable, especially for multihop and orientation,
 
 ## Assessment and reproduction
 
-| Claim | Paper evidence | Observed evidence | Assessment |
-|---|---:|---:|---|
-| Visual interface exposes direct spatial skill | mixed full-population task gaps | direct group **+23.7 pp** visual | aligned on this subset |
-| Text retains compositional advantage | text stronger on complex reasoning | multihop **+20 pp text**; prediction **+20 pp visual**; group tie | partially aligned |
-| Universal parser changes scores/order | 5.26–5.87 pp MAE | **−28.0 pp**, ordering reversed | aligned |
-| Most failures are semantic | **88.03%** | **92.3%** | aligned |
+| Claim | Paper evidence | Observed evidence | Assessment | Compute cost |
+|---|---:|---:|---|---|
+| Visual interface exposes direct spatial skill | mixed full-population task gaps | direct group **+23.7 pp** visual | aligned on this subset | 4×4 GPUs; 5.7–8.3 min/shard |
+| Text retains compositional advantage | text stronger on complex reasoning | multihop **+20 pp text**; prediction **+20 pp visual**; group tie | partially aligned | same primary shards |
+| Universal parser changes scores/order | 5.26–5.87 pp MAE | **−28.0 pp**, ordering reversed | aligned | same primary shards |
+| Most failures are semantic | **88.03%** | **92.3% primary; 83.0% pooled** | aligned | 12×4-GPU runs; 0.49 h campaign |
 
 Runs used Kubernetes on NVIDIA RTX PRO 6000 Blackwell GPUs, peaking at 16 GPUs concurrently. The measured campaign elapsed wall time was **0.49 hours**; each shard used four GPUs. Exact prompts, fixed IDs, full per-item records, and plotting data are in the [self-contained notebook](notebook.py) and [results file](results.json). Important experiment branches are the [direct](https://github.com/alphaXiv/provise-8a388a78/tree/orx/dataset-download-fix-direct-shard), [grounding/trajectory](https://github.com/alphaXiv/provise-8a388a78/tree/orx/invalid-output-retention-grounding-shard), [counting/prediction](https://github.com/alphaXiv/provise-8a388a78/tree/orx/dataset-download-fix-reasoning-shard), and [multihop/orientation](https://github.com/alphaXiv/provise-8a388a78/tree/orx/dataset-download-fix-multihop-shard) branches.
 
