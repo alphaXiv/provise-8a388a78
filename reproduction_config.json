@@ -1,0 +1,13 @@
+{
+  "shard_id": 0,
+  "samples_per_task": 5,
+  "visual_model": "nanobanana2",
+  "text_model": "Qwen/Qwen3-VL-8B-Instruct",
+  "universal_parser_model": "Qwen/Qwen2.5-VL-72B-Instruct",
+  "tasks_by_shard": [
+    ["depth", "relationship"],
+    ["grounding", "trajectory"],
+    ["counting", "prediction"],
+    ["multihop", "orientation"]
+  ]
+}
