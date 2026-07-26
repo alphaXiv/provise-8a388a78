@@ -92,6 +92,7 @@
     "backend": "kubernetes",
     "gpu_model": "NVIDIA RTX PRO 6000 Blackwell",
     "peak_concurrent_gpu_count": 16,
+    "campaign_wall_hours": 0.489677,
     "successful_runs": 12,
     "gpus_per_run": 4,
     "summed_successful_harness_hours": 1.1588

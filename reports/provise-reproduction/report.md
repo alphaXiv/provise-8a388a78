@@ -49,7 +49,7 @@ The three independent generations also show why the result should be read as dir
 
 ## Compute and limits
 
-All formal evidence ran on **OpenResearch Kubernetes** using **NVIDIA RTX PRO 6000 Blackwell** GPUs. Four 4-GPU shards ran concurrently for a **16-GPU peak**; 12 successful jobs accumulated 1.159 harness-hours, with 4.4–8.3 minutes per job. End-to-end wall time for the fresh recovery attempt, including setup, reruns, analysis, and publication, was **0.8 hours**.
+All formal evidence ran on **OpenResearch Kubernetes** using **NVIDIA RTX PRO 6000 Blackwell** GPUs. Four 4-GPU shards ran concurrently for a **16-GPU peak**; 12 successful jobs accumulated 1.159 harness-hours, with 4.4–8.3 minutes per job. The runner-observed Kubernetes campaign wall time was **0.489677 hours**.
 
 This is a bounded paired test, not a full 470-example or 31-system reproduction. It cannot resolve narrow task differences, and the proprietary systems were unavailable. A full-scale check still needs the paper’s exact GPT Image 2/GPT-5.4 endpoints, all benchmark samples, more generation seeds, and the paper’s complete parser panel.
 

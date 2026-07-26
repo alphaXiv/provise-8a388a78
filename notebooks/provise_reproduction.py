@@ -178,7 +178,7 @@ def _(mo):
 
     All formal evidence ran on OpenResearch Kubernetes with NVIDIA RTX PRO 6000 Blackwell GPUs.
     Four 4-GPU shards reached 16 concurrent GPUs. Twelve successful jobs accumulated 1.159
-    harness-hours; the end-to-end fresh attempt took 0.8 wall-clock hours.
+    harness-hours; the observed Kubernetes campaign wall time was 0.489677 hours.
 
     This substitutes for the paper’s proprietary GPT Image 2 and GPT-5.4 systems and evaluates
     40 of 470 benchmark examples. A full reproduction needs exact endpoints, the complete
