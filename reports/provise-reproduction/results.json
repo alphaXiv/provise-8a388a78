@@ -1,0 +1,99 @@
+{
+  "paper_id": "2607.21072",
+  "benchmark": {
+    "name": "SpatialGen-Bench",
+    "revision": "4f777db69601234b49ba7ce09a3b153ef8d0afd8",
+    "samples_per_task": 5,
+    "tasks": [
+      "depth",
+      "relationship",
+      "grounding",
+      "trajectory",
+      "counting",
+      "prediction",
+      "multihop",
+      "orientation"
+    ]
+  },
+  "models": {
+    "visual": "google/gemini-3.1-flash-image-preview (Nano Banana 2)",
+    "text": "Qwen/Qwen3-VL-8B-Instruct",
+    "universal_parser": "Qwen/Qwen2.5-VL-72B-Instruct"
+  },
+  "task_mean_percent": {
+    "depth": {"visual": 86.6667, "text": 80.0, "universal": 60.0},
+    "relationship": {"visual": 86.6667, "text": 100.0, "universal": 86.6667},
+    "grounding": {"visual": 86.6667, "text": 80.0, "universal": 0.0},
+    "trajectory": {"visual": 69.3221, "text": 0.0, "universal": 58.2543},
+    "counting": {"visual": 53.3333, "text": 100.0, "universal": 53.3333},
+    "prediction": {"visual": 13.3333, "text": 0.0, "universal": 0.0},
+    "multihop": {"visual": 6.6667, "text": 40.0, "universal": 20.0},
+    "orientation": {"visual": 40.0, "text": 20.0, "universal": 0.0}
+  },
+  "group_mean_percent": {
+    "direct": {"visual": 82.3305, "text": 65.0, "universal": 51.2302},
+    "compositional": {"visual": 24.4444, "text": 46.6667, "universal": 24.4444}
+  },
+  "replicate_macro_percent": {
+    "direct": {
+      "visual": [90.0, 90.0, 80.0],
+      "text": [90.0, 90.0, 90.0],
+      "universal": [70.0, 70.0, 80.0]
+    },
+    "grounding_trajectory": {
+      "visual": [87.3176, 69.5448, 77.1207],
+      "text": [40.0, 40.0, 40.0],
+      "universal": [25.2416, 27.9601, 34.1797]
+    },
+    "reasoning": {
+      "visual": [40.0, 40.0, 20.0],
+      "text": [50.0, 50.0, 50.0],
+      "universal": [40.0, 10.0, 30.0]
+    },
+    "multihop_orientation": {
+      "visual": [50.0, 0.0, 20.0],
+      "text": [30.0, 30.0, 30.0],
+      "universal": [20.0, 0.0, 10.0]
+    }
+  },
+  "parser": {
+    "signed_delta_percent_points_by_run": [
+      -20.0,
+      -20.0,
+      0.0,
+      -62.076,
+      -41.5847,
+      -42.941,
+      0.0,
+      -30.0,
+      10.0,
+      -30.0,
+      0.0,
+      -10.0
+    ],
+    "mean_signed_delta_percent_points": -20.5501,
+    "mean_absolute_delta_percent_points": 22.2168,
+    "deterministic_repeat_agreement": {"agreed": 113, "checked": 113}
+  },
+  "visual_failure_attribution": {
+    "semantic_spatial_error": 44,
+    "generation_failure": 7,
+    "parser_failure": 2,
+    "protocol_noncompliance": 0,
+    "total_noncorrect": 53
+  },
+  "paper_failure_attribution_percent": {
+    "semantic_spatial_error": 88.03,
+    "protocol_noncompliance": 8.46,
+    "parser_failure": 3.45,
+    "generation_failure": 0.06
+  },
+  "compute": {
+    "backend": "kubernetes",
+    "gpu_model": "NVIDIA RTX PRO 6000 Blackwell",
+    "peak_concurrent_gpu_count": 16,
+    "successful_runs": 12,
+    "gpus_per_run": 4,
+    "summed_successful_harness_hours": 1.1588
+  }
+}
