@@ -14,6 +14,8 @@ We pinned public SpatialGen-Bench revision `4f777d…` and selected the first fi
 
 The visual system was Nano Banana 2 (`google/gemini-3.1-flash-image-preview`) through the released ProVisE adapter. Qwen3-VL-8B-Instruct produced original-space text answers. Released deterministic parsers and metrics scored visual outputs; Qwen2.5-VL-72B-Instruct was the fixed universal-parser substitution. Sample IDs, prompts, task contracts, and metrics were unchanged across all three visual replicates.
 
+The committed harness downloads only the pinned benchmark paths, freezes IDs before inference, and sends each generated image through the released task parser and metric. It prints a terminal evidence block containing per-item predictions, validity, paired outcomes, and failure categories. One consequential guard retains malformed predictions as invalid zero-score outcomes instead of aborting a shard; it does not repair or reinterpret them.
+
 ![Per-task profile](images/task_profile.png)
 
 The aggregate hides important exceptions. Visual answering led on depth (+6.7), grounding (+6.7), trajectory (+69.3), prediction (+13.3), and orientation (+20.0), but not relationship (−13.3). Text strongly led counting (+46.7) and multihop (+33.3). Thus the broad direct/compositional reversal aligns with the claim, while a claim that every directly drawable task improves would not.
