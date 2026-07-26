@@ -1,5 +1,5 @@
 {
-  "shard_id": 0,
+  "shard_id": 2,
   "samples_per_task": 5,
   "visual_model": "nanobanana2",
   "text_model": "Qwen/Qwen3-VL-8B-Instruct",
