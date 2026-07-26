@@ -76,9 +76,9 @@ def prepare_dataset(tasks: list[str]) -> None:
         "dataset",
         "--local-dir",
         str(DATASET),
+        "--include",
+        *includes,
     ]
-    for pattern in includes:
-        command.extend(["--include", pattern])
     run_checked(command)
     if not DATA_FILE.is_file():
         raise FileNotFoundError(DATA_FILE)
