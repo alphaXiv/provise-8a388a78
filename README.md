@@ -1,3 +1,51 @@
+## Reproduction: what changes when a model answers in pixels?
+
+**Assessment: partially reproduced.** We tested the central claims of
+[“Show, Don’t Tell” (arXiv:2607.21072)](https://arxiv.org/abs/2607.21072) on a
+fixed public 40-item SpatialGen-Bench subset. Under the released task contracts,
+the visual-answer model averaged **66.8%** versus **52.5%** for the text-output
+VLM; the four directly externalizable tasks favored visual answers by **23.7
+points**, while two compositional tasks tied overall (multihop favored text,
+prediction favored visual). The paper’s full leaderboard instead reports
+**54.49% visual versus 61.04% text** for its best proprietary systems, so our
+absolute ordering is not a leaderboard replication.
+
+Replacing ProVisE’s fixed parsers with Qwen2.5-VL-72B on the identical visual
+outputs reduced the visual score from **66.8% to 38.8%**, reversing model
+ordering; the paper reports 5.26–5.87 points of mean absolute parser shift.
+Among 13 primary visual failures, **12 (92.3%)** were valid semantic errors,
+close to the paper’s 88.03%. We used five items in each of eight tasks and
+substituted Nano Banana 2 and Qwen3-VL-8B for proprietary GPT Image 2 and
+GPT-5.4. Formal runs used Kubernetes on NVIDIA RTX PRO 6000 Blackwell GPUs,
+four GPUs per shard and **16 GPUs peak**, for **0.49 hours**
+of measured campaign wall time.
+
+[Read the illustrated report](reports/provise-reproduction/report.md) ·
+[Explore the self-contained notebook](reports/provise-reproduction/notebook.py) ·
+[Inspect frozen results](reports/provise-reproduction/results.json)
+
+[![Open in molab](https://marimo.io/molab-shield.svg)](https://molab.marimo.io/github/alphaXiv/provise-8a388a78/blob/main/reports/provise-reproduction/notebook.py)
+
+Molab: https://molab.marimo.io/github/alphaXiv/provise-8a388a78/blob/main/reports/provise-reproduction/notebook.py
+
+### Experiment log
+
+| Branch / experiment | Purpose or change | Exact run command | Assessment / outcome | Compute |
+|---|---|---|---|---|
+| `main` | Public report, notebook, and validated harness | Not run as an experiment (publication surface) | Presentation only | — |
+| [direct](https://github.com/alphaXiv/provise-8a388a78/tree/orx/dataset-download-fix-direct-shard) | Depth + relationship; complete public-path download | `bash scripts/run_reproduction.sh` | 90% visual, 90% text; fixed→universal −20 pp | Kubernetes, 4× RTX PRO 6000 Blackwell |
+| [grounding / trajectory](https://github.com/alphaXiv/provise-8a388a78/tree/orx/invalid-output-retention-grounding-shard) | Retain malformed text predictions as invalid zeros | `bash scripts/run_reproduction.sh` | 87.3% visual, 40.0% text; fixed→universal −62.1 pp | Kubernetes, 4× RTX PRO 6000 Blackwell |
+| [counting / prediction](https://github.com/alphaXiv/provise-8a388a78/tree/orx/dataset-download-fix-reasoning-shard) | Compositional control shard | `bash scripts/run_reproduction.sh` | 40% visual, 50% text; task effects opposed | Kubernetes, 4× RTX PRO 6000 Blackwell |
+| [multihop / orientation](https://github.com/alphaXiv/provise-8a388a78/tree/orx/dataset-download-fix-multihop-shard) | Multihop control + direct perception | `bash scripts/run_reproduction.sh` | 50% visual, 30% text; multihop favored text | Kubernetes, 4× RTX PRO 6000 Blackwell |
+
+The first attempted multihop run failed before repository code executed because
+the injected Kubernetes script was not reparsed by Bash; it produced no metric
+and is excluded. The successful descendants use the committed `bash -lc`
+manifest fix. Full item-level evidence remains in terminal logs; no benchmark
+media or credentials are redistributed here.
+
+---
+
 <div align="center">
   <h1><img src="assets/provise-mark.svg" alt="ProVisE logo" height="50" align="absmiddle">&nbsp; Show, Don't Tell</h1>
   <p><img src="assets/provise-subtitle.svg" alt="Evaluating Spatial Cognition in Generative Pixels Rather Than LLM Text" width="900"></p>

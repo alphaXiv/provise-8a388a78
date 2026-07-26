@@ -1,0 +1,119 @@
+{
+  "paper_id": "2607.21072",
+  "dataset": {
+    "name": "SpatialGen-Bench",
+    "revision": "4f777626a0bb7c88d2d1d8aaeeb596118978a15e",
+    "selection": "first five public examples in each of eight predeclared tasks"
+  },
+  "models": {
+    "visual": "OpenRouter nanobanana2 (Google Gemini 3.1 Flash Image / Nano Banana 2)",
+    "text": "Qwen/Qwen3-VL-8B-Instruct",
+    "universal_parser": "Qwen/Qwen2.5-VL-72B-Instruct"
+  },
+  "primary": {
+    "run_ids": [
+      "18484517-964f-464b-bb86-4ad69480af6e",
+      "087ebae9-c4af-4cdb-bff2-0c1ced558d33",
+      "214f7b23-af6c-44a9-9dc0-3406e6ecaf3e",
+      "3a731eab-0b18-4499-9338-7e14fab16efe"
+    ],
+    "task_scores": [
+      {"task": "depth", "group": "direct", "visual": 0.8, "text": 0.8, "universal": 0.4},
+      {"task": "relationship", "group": "direct", "visual": 1.0, "text": 1.0, "universal": 1.0},
+      {"task": "grounding", "group": "direct", "visual": 1.0, "text": 0.8, "universal": 0.0},
+      {"task": "trajectory", "group": "direct", "visual": 0.7463513907143681, "text": 0.0, "universal": 0.504832031405938},
+      {"task": "counting", "group": "other", "visual": 0.6, "text": 1.0, "universal": 0.8},
+      {"task": "prediction", "group": "compositional", "visual": 0.2, "text": 0.0, "universal": 0.0},
+      {"task": "multihop", "group": "compositional", "visual": 0.2, "text": 0.4, "universal": 0.4},
+      {"task": "orientation", "group": "other", "visual": 0.8, "text": 0.2, "universal": 0.0}
+    ],
+    "visual_failures": {
+      "valid_semantic": 12,
+      "generation": 1,
+      "protocol": 0,
+      "parser": 0
+    },
+    "all_passes_visual_failures": {
+      "valid_semantic": 44,
+      "generation": 7,
+      "protocol": 0,
+      "parser": 2
+    },
+    "deterministic_repeat": {
+      "agree": 39,
+      "checked_generated_outputs": 39
+    }
+  },
+  "repeat_runs": [
+    {
+      "run_id": "92ad7174-ae43-4530-81df-2e78dfe156b0",
+      "tasks": ["depth", "relationship"],
+      "visual_mean": 0.9,
+      "text_mean": 0.9,
+      "universal_mean": 0.7,
+      "valid_rate": 0.9
+    },
+    {
+      "run_id": "29dc1cd4-1997-4404-bef0-0722d1bc092e",
+      "tasks": ["multihop", "orientation"],
+      "visual_mean": 0.0,
+      "text_mean": 0.3,
+      "universal_mean": 0.0,
+      "valid_rate": 1.0
+    },
+    {
+      "run_id": "83ed5072-5b8d-4624-b1ac-2036596cbac4",
+      "tasks": ["counting", "prediction"],
+      "visual_mean": 0.4,
+      "text_mean": 0.5,
+      "universal_mean": 0.1,
+      "valid_rate": 0.8
+    },
+    {
+      "run_id": "016f7e6e-562f-4f82-935f-54ce8cddf3bd",
+      "tasks": ["grounding", "trajectory"],
+      "visual_mean": 0.6954482340105393,
+      "text_mean": 0.4,
+      "universal_mean": 0.27960083812850767,
+      "valid_rate": 0.9
+    },
+    {
+      "run_id": "f4a667df-798f-4bf0-b19b-6fcd9886eef7",
+      "tasks": ["depth", "relationship"],
+      "visual_mean": 0.8,
+      "text_mean": 0.9,
+      "universal_mean": 0.8,
+      "valid_rate": 0.9
+    },
+    {
+      "run_id": "4d5c9d84-b828-4ba0-b993-25d77323b8c3",
+      "tasks": ["multihop", "orientation"],
+      "visual_mean": 0.2,
+      "text_mean": 0.3,
+      "universal_mean": 0.1,
+      "valid_rate": 1.0
+    },
+    {
+      "run_id": "c9bd1707-4e8e-4e05-93fe-76714c3891c6",
+      "tasks": ["counting", "prediction"],
+      "visual_mean": 0.2,
+      "text_mean": 0.5,
+      "universal_mean": 0.3,
+      "valid_rate": 0.8
+    },
+    {
+      "run_id": "bc199aa5-5005-4eaf-8b8f-f7133f548777",
+      "tasks": ["grounding", "trajectory"],
+      "visual_mean": 0.7712074811138314,
+      "text_mean": 0.4,
+      "universal_mean": 0.34179708870786013,
+      "valid_rate": 0.9
+    }
+  ],
+  "compute": {
+    "backend": "kubernetes",
+    "gpu_model": "NVIDIA RTX PRO 6000 Blackwell",
+    "peak_concurrent_gpu_count": 16,
+    "wall_hours": 0.49
+  }
+}
