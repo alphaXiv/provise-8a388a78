@@ -377,15 +377,23 @@ def evaluate_text(
             images = protocol.input_paths(item, BENCHMARK_ROOT)
             raw = model.predict(images, direct_prompt(item))
             prediction = parse_prediction(raw, task)
-            scored = protocol.score(ParseResult(prediction, bool(prediction)), item, BENCHMARK_ROOT)
+            score_error = ""
+            try:
+                scored = protocol.score(
+                    ParseResult(prediction, bool(prediction)), item, BENCHMARK_ROOT
+                )
+            except Exception as exc:
+                score_error = f"{type(exc).__name__}: {exc}"
+                scored = None
             row = {
                 "id": item["id"],
                 "task": task,
                 "raw": raw,
                 "prediction": prediction,
-                "score": float(scored.score),
-                "is_correct": bool(scored.is_correct),
-                "valid": bool(prediction),
+                "score": float(scored.score) if scored is not None else 0.0,
+                "is_correct": bool(scored.is_correct) if scored is not None else False,
+                "valid": bool(prediction) and scored is not None,
+                "score_error": score_error,
             }
             rows.append(row)
             emit("TEXT_ITEM", row)
@@ -421,17 +429,23 @@ def evaluate_universal(
             images = protocols[task].input_paths(item, BENCHMARK_ROOT) + images
         raw = model.predict(images, universal_prompt(item), max_tokens=160)
         prediction = parse_prediction(raw, task)
-        scored = protocols[task].score(
-            ParseResult(prediction, bool(prediction)), item, BENCHMARK_ROOT
-        )
+        score_error = ""
+        try:
+            scored = protocols[task].score(
+                ParseResult(prediction, bool(prediction)), item, BENCHMARK_ROOT
+            )
+        except Exception as exc:
+            score_error = f"{type(exc).__name__}: {exc}"
+            scored = None
         row = {
             "id": item["id"],
             "task": task,
             "raw": raw,
             "prediction": prediction,
-            "score": float(scored.score),
-            "is_correct": bool(scored.is_correct),
-            "valid": bool(prediction),
+            "score": float(scored.score) if scored is not None else 0.0,
+            "is_correct": bool(scored.is_correct) if scored is not None else False,
+            "valid": bool(prediction) and scored is not None,
+            "score_error": score_error,
             "availability": "available",
         }
         rows.append(row)
